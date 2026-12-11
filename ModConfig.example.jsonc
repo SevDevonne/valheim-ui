@@ -1,0 +1,25 @@
+{
+  "Mod name": "ValeriusUIComponents",
+  "Mod display name": "Valerius UI Components",
+  "Mod GUID": "valerius.uicomponents",
+  "Mod version": "1.0.0",
+  "Mod package name": "Valerius_UI_Components",
+  "Mod description": "Reusable Valheim UI components and Jotunn extensions for mod developers.",
+  "Mod website": "",
+  "Package dependencies": [
+    "denikson-BepInExPack_Valheim-5.4.2360",
+    "ValheimModding-Jotunn-2.30.2"
+  ],
+  "DLL references": [
+    "Jotunn.dll",
+    "UnityEngine.UI.dll",
+    "assembly_guiutils.dll",
+    "Unity.TextMeshPro.dll",
+    "UnityEngine.InputLegacyModule.dll",
+    "UnityEngine.TextRenderingModule.dll",
+    "UnityEngine.ImageConversionModule.dll",
+    "UnityEngine.UIModule.dll"
+  ],
+  "Valheim Path": "",
+  "Mod profile path": ""
+}
