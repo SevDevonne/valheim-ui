@@ -63,7 +63,6 @@ namespace ValeriusUI
                 if (Quantity.text == value)
                     return;
                 Quantity.text = value;
-                Quantity.alignment = value.Contains("/") ? TextAnchor.MiddleCenter : TextAnchor.MiddleRight;
                 if (_quantityStrike != null)
                     _quantityStrike.SetVerticesDirty();
             }
@@ -140,7 +139,7 @@ namespace ValeriusUI
             if (!string.IsNullOrEmpty(quantity))
             {
                 item.Quantity = CreateText(item.Content, quantity, new Rect(quantityX, 0, quantityWidth, rect.height), narrow ? 16 : 17,
-                    font, color ?? Color.white, quantity.Contains("/") ? TextAnchor.MiddleCenter : TextAnchor.MiddleRight);
+                    font, color ?? Color.white, TextAnchor.MiddleRight);
             }
             item.SetCompletion(strikethrough, color ?? Color.white);
             return item;

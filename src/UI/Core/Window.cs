@@ -9,14 +9,28 @@ namespace ValeriusUI
 {
     public static partial class NativeUI
     {
+        public const float DefaultBackgroundOpacity = 0.44f;
+
         public sealed class Window
         {
             public GameObject Root, Page, Overlay;
             private GameObject _backdrop;
+            private Image _backgroundFill;
+            private float _backgroundOpacity = DefaultBackgroundOpacity;
             private readonly float _width, _height, _inset;
             public Window(float width, float height, float inset) { _width = width; _height = height; _inset = inset; }
             public bool Visible => Root != null && Root.activeSelf;
-            public float BackgroundOpacity { get; set; } = 1f;
+            // Opacity of the inset tint, not the wooden frame or its controls.
+            public float BackgroundOpacity
+            {
+                get => _backgroundOpacity;
+                set
+                {
+                    _backgroundOpacity = Mathf.Clamp01(value);
+                    if (_backgroundFill != null)
+                        _backgroundFill.color = NativeWithAlpha(_backgroundFill.color, _backgroundOpacity);
+                }
+            }
             private readonly Dictionary<int, (Action<Transform> Build, Action Refresh, Action Clear,
                 Func<Vector2> Size, Action Tick, Action Frame, Func<int> Availability)> _pages =
                 new Dictionary<int, (Action<Transform>, Action, Action, Func<Vector2>, Action, Action, Func<int>)>();
@@ -101,18 +115,15 @@ namespace ValeriusUI
                 if (bounds.sizeDelta != size)
                     bounds.sizeDelta = size;
                 if (!background)
-                { DestroyPanel(ref _backdrop); return; }
+                { DestroyPanel(ref _backdrop); _backgroundFill = null; return; }
                 if (_backdrop == null)
                 {
                     _backdrop = GUIManager.Instance.CreateWoodpanel(Root.transform,
                         new Vector2(.5f, .5f), new Vector2(.5f, .5f), Vector2.zero, size.x, size.y, false);
                     _backdrop.transform.SetAsFirstSibling();
-                    CreateWindowBackground(_backdrop.transform, size.x, size.y);
-                    if (_backdrop.GetComponent<CanvasGroup>() == null)
-                        _backdrop.AddComponent<CanvasGroup>();
+                    _backgroundFill = CreateWindowBackground(_backdrop.transform, size.x, size.y, BackgroundOpacity);
                 }
                 _backdrop.GetComponent<RectTransform>().sizeDelta = size;
-                _backdrop.GetComponent<CanvasGroup>().alpha = Mathf.Clamp01(BackgroundOpacity);
             }
 
             public Transform MountPage()
@@ -138,6 +149,7 @@ namespace ValeriusUI
                 ClearActivePage();
                 DestroyPanel(ref Root);
                 Page = Overlay = _backdrop = null;
+                _backgroundFill = null;
                 _nextTick = 0f;
                 _availability = 0;
             }
@@ -153,10 +165,13 @@ namespace ValeriusUI
             panel = null;
         }
 
-        public static Image CreateWindowBackground(Transform parent, float width, float height)
+        public static Image CreateWindowBackground(Transform parent, float width, float height) =>
+            CreateWindowBackground(parent, width, height, DefaultBackgroundOpacity);
+
+        public static Image CreateWindowBackground(Transform parent, float width, float height, float opacity)
         {
             const float inset = NativePanelPadding;
-            Image image = CreateImage(parent, NativeWithAlpha(NativeRowColor, 1f),
+            Image image = CreateImage(parent, NativeWithAlpha(NativeRowColor, Mathf.Clamp01(opacity)),
                 new Rect(inset, inset, width - 2f * inset, height - 2f * inset));
             RectTransform bounds = image.rectTransform;
             bounds.anchorMin = Vector2.zero;

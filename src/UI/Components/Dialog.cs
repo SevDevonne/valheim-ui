@@ -20,7 +20,11 @@ namespace ValeriusUI
         }
 
         public static Dialog CreateDialog(Transform parent, string title, Rect rect,
-            Rect? shade = null, bool leftAlignedTitle = false, Font font = null)
+            Rect? shade = null, bool leftAlignedTitle = false, Font font = null) =>
+            CreateDialog(parent, title, rect, shade, leftAlignedTitle, font, DefaultBackgroundOpacity);
+
+        public static Dialog CreateDialog(Transform parent, string title, Rect rect,
+            Rect? shade, bool leftAlignedTitle, Font font, float backgroundOpacity)
         {
             GameObject overlayRoot = null;
             if (shade.HasValue)
@@ -39,6 +43,7 @@ namespace ValeriusUI
                 rect.width, rect.height, false);
             panel.name = "UI_Dialog";
             SetRect(panel, rect);
+            CreateWindowBackground(panel.transform, rect.width, rect.height, backgroundOpacity);
             Text caption = CreateText(panel.transform, title, new Rect(20, 9, rect.width - (leftAlignedTitle ? 280f : 40f), 49), 25, font ?? NativeHeadingFont(),
                 NativeHeadingColor, leftAlignedTitle ? TextAnchor.MiddleLeft : TextAnchor.MiddleCenter);
             if (!leftAlignedTitle)
@@ -80,13 +85,15 @@ namespace ValeriusUI
         }
 
         public static Transform CreateWindowDialog(Transform root, string title, Rect rect, bool shaded,
-            bool leftAlignedTitle = false)
+            bool leftAlignedTitle = false) =>
+            CreateWindowDialog(root, title, rect, shaded, leftAlignedTitle, DefaultBackgroundOpacity);
+
+        public static Transform CreateWindowDialog(Transform root, string title, Rect rect, bool shaded,
+            bool leftAlignedTitle, float backgroundOpacity)
         {
             rect = WindowDialogBounds(root, rect);
             Rect? shade = shaded ? WindowDialogShade(root) : (Rect?)null;
-            Dialog dialog = CreateDialog(root, title, rect, shade, leftAlignedTitle);
-            CreateWindowBackground(dialog.Content, rect.width, rect.height).transform.SetSiblingIndex(dialog.Title.transform.GetSiblingIndex());
-            return dialog.Content;
+            return CreateDialog(root, title, rect, shade, leftAlignedTitle, null, backgroundOpacity).Content;
         }
 
         public const float ConfirmationWidth = 390f;

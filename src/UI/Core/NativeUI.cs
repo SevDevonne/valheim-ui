@@ -65,15 +65,16 @@ namespace ValeriusUI
             Button button = go.GetComponent<Button>();
             if (font != null)
                 SetButtonFont(button, font);
-            // Keep Jötunn’s native button transitions; caption colours are intentional.
+            // Use the native compact button artwork for +/- controls.
+            if (kind == ButtonKind.Increase || kind == ButtonKind.Decrease)
+                ApplySmallButtonArtwork(button);
 
             if (kind != ButtonKind.Normal)
             {
                 go.AddComponent<ButtonCaptionStyle>().EnabledColor = kind switch
                 {
                     ButtonKind.Primary => NativeHeadingColor,
-                    ButtonKind.Decrease => NativeNegativeColor,
-                    _ => NativePositiveColor
+                    _ => Color.white
                 };
             }
             if (kind == ButtonKind.Primary && pulseCaption)
@@ -82,6 +83,29 @@ namespace ValeriusUI
             ApplyButtonEnabled(button, enabled, true);
             BindButtonAction(button, onClick, repeat);
             return button;
+        }
+
+        private static void ApplySmallButtonArtwork(Button button)
+        {
+            if (!(button.targetGraphic is Image image))
+                return;
+            Sprite normal = GUIManager.Instance.GetSprite("button_small");
+            Sprite highlighted = GUIManager.Instance.GetSprite("button_small_highlight");
+            Sprite pressed = GUIManager.Instance.GetSprite("button_small_pressed");
+            Sprite disabled = GUIManager.Instance.GetSprite("button_small_disabled");
+            if (normal == null || highlighted == null || pressed == null || disabled == null)
+                return;
+
+            image.sprite = normal;
+            image.type = normal.border.sqrMagnitude > 0f ? Image.Type.Sliced : Image.Type.Simple;
+            image.color = Color.white;
+            var state = button.spriteState;
+            state.highlightedSprite = highlighted;
+            state.selectedSprite = highlighted;
+            state.pressedSprite = pressed;
+            state.disabledSprite = disabled;
+            button.spriteState = state;
+            button.transition = Selectable.Transition.SpriteSwap;
         }
 
         private static void AddCaptionPulse(Button button)
