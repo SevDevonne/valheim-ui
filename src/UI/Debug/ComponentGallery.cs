@@ -111,6 +111,9 @@ namespace ValeriusUI
             Add("Controls/SignedSlider/Positive", 240, 30, (p, r) => CreateSignedSlider(p, ChangeNumber, 30, -100, 100, r));
             Add("Controls/SignedSlider/Negative", 240, 30, (p, r) => CreateSignedSlider(p, ChangeNumber, -30, -100, 100, r));
             Add("Controls/Slider/Default", 240, 30, (p, r) => CreateSlider(p, ChangeNumber, 40, 0, 100, r));
+            Add("Controls/Slider/Disabled", 240, 30, (p, r) => CreateSlider(p, ChangeNumber, 40, 0, 100, r).SetEnabled(false));
+            Add("Controls/SignedSlider/Locked", 240, 30, (p, r) =>
+                CreateSignedSlider(p, ChangeNumber, 0, -100, 0, r).SetRange(0, -100, 0, 0, 0, complete: true));
             Add("Controls/SignedSlider/Limited", 240, 30, (p, r) => CreateSignedSlider(p, ChangeNumber, 30, -100, 100, r, selectableMaximum: 55));
             Add("Controls/SignedSlider/ValueTooltip", 240, 72, (p, r) =>
                 CreateSignedSlider(p, ChangeNumber, 40, -100, 100, new Rect(0, 40, r.width, 30),

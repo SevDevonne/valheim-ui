@@ -19,10 +19,13 @@ namespace ValeriusUI
             public Action<int> Changed;
             public SliderControl LinkedSlider;
 
-            public void SetSliderRange(int value, int minimum, int maximum, int cap, bool complete)
+            public void SetSliderRange(int value, int minimum, int maximum, int cap, bool complete) =>
+                SetSliderRange(value, minimum, maximum, minimum, cap, complete);
+
+            public void SetSliderRange(int value, int minimum, int maximum, int selectableMinimum, int cap, bool complete)
             {
-                Set(value, minimum, cap, cap > minimum);
-                LinkedSlider.SetRange(Value, minimum, maximum, cap, complete);
+                Set(value, selectableMinimum, cap, cap > selectableMinimum);
+                LinkedSlider.SetRange(Value, minimum, maximum, selectableMinimum, cap, complete);
             }
 
             public void SetFont(Font font)

@@ -30,12 +30,17 @@ namespace ValeriusUI
                 }
             }
 
-            public void SetCompletion(float ratio, bool complete, Button action, bool enabled)
+            public void SetCompletion(float ratio, bool complete, Button action, bool enabled) =>
+                SetCompletion(ratio, complete, action, enabled, false);
+
+            public void SetCompletion(float ratio, bool complete, Button action, bool enabled, bool showProgressWhenBlocked)
             {
-                action.gameObject.SetActive(complete);
-                Root.SetActive(!complete);
+                bool showAction = complete && (enabled || !showProgressWhenBlocked);
+                action.gameObject.SetActive(showAction);
+                Root.SetActive(!showAction);
                 SetButtonEnabled(action, enabled && complete);
-                Set(ratio, Mathf.Min(99, Mathf.FloorToInt(Mathf.Clamp01(ratio) * 100f)) + "% Complete");
+                int percent = complete ? 100 : Mathf.Min(99, Mathf.FloorToInt(Mathf.Clamp01(ratio) * 100f));
+                Set(complete ? 1f : ratio, percent + "% Complete");
             }
 
             public void SetFont(Font font) => SetTextFont(Caption, font);

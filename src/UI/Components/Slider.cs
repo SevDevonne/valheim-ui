@@ -75,9 +75,11 @@ namespace ValeriusUI
             public NativeSliderSegment Base;
             public NativeSliderSegment Change, Available;
             public Image LimitMarker;
+            internal NativeMarkerGraphic Thumb;
             private bool _changingRange, _requestedEnabled = true;
             public bool ChangingRange => _changingRange;
             public int Minimum, Maximum, Cap;
+            public int SelectableMinimum { get; private set; }
             public bool Preview, Signed;
             public GameObject Root => Slider.gameObject;
             public int Value { get; private set; }
@@ -85,7 +87,10 @@ namespace ValeriusUI
             public void SetEnabled(bool enabled)
             {
                 _requestedEnabled = enabled;
-                Slider.interactable = enabled && !Preview && Cap > Minimum;
+                Slider.interactable = enabled && !Preview && Cap > SelectableMinimum;
+                Color tint = Slider.interactable ? NativeActiveMarkerColor : NativeInactiveMarkerColor;
+                if (Thumb != null && Thumb.color != tint)
+                    Thumb.Set(tint);
             }
             public float TrackWidth, TravelInset;
             public float Position(int value) => TravelInset + (TrackWidth - 2f * TravelInset) *
@@ -108,19 +113,26 @@ namespace ValeriusUI
                 return Position(value);
             }
 
-            public void SetRange(int amount, int minimum, int maximum, int? selectableMaximum = null, bool complete = false)
+            public void SetRange(int amount, int minimum, int maximum, int? selectableMaximum = null, bool complete = false) =>
+                SetRange(amount, minimum, maximum, minimum, selectableMaximum ?? maximum, complete);
+
+            // Visual bounds and selectable bounds are independent. Values remain signed adjustments.
+            public void SetRange(int amount, int minimum, int maximum, int selectableMinimum, int selectableMaximum, bool complete = false)
             {
                 Minimum = minimum;
-                Maximum = Math.Max(maximum, minimum + 1);
-                Cap = Mathf.Clamp(selectableMaximum ?? maximum, minimum, Math.Max(minimum, maximum));
+                int logicalMaximum = Math.Max(minimum, maximum);
+                Maximum = Math.Max(logicalMaximum, minimum + 1);
+                SelectableMinimum = Mathf.Clamp(selectableMinimum, minimum, logicalMaximum);
+                Cap = Mathf.Clamp(selectableMaximum, SelectableMinimum, logicalMaximum);
                 _changingRange = true;
                 try
                 {
                     Slider.minValue = Minimum;
                     Slider.maxValue = Maximum;
-                    float end = Cap >= maximum ? TrackWidth : Position(Cap);
-                    Available.Set(0, Cap > Minimum ? end : complete ? TrackWidth : 0, NativeSliderAvailable);
-                    LimitMarker.gameObject.SetActive(Cap < maximum);
+                    float start = FillPosition(SelectableMinimum);
+                    float end = Cap >= logicalMaximum ? TrackWidth : Position(Cap);
+                    Available.Set(start, Cap > SelectableMinimum ? Mathf.Max(0f, end - start) : complete ? TrackWidth - start : 0f, NativeSliderAvailable);
+                    LimitMarker.gameObject.SetActive(Cap < logicalMaximum);
                     SetRect(LimitMarker.gameObject, new Rect(end - 1f, 0, 2f, SliderTrackHeight));
                     SetEnabled(_requestedEnabled);
                     Set(amount);
@@ -130,7 +142,7 @@ namespace ValeriusUI
 
             public void Set(int amount)
             {
-                int value = Mathf.Clamp(amount, Minimum, Cap);
+                int value = Mathf.Clamp(amount, SelectableMinimum, Cap);
                 Value = value;
                 Slider.SetValueWithoutNotify(value);
                 if (!Signed)
@@ -214,6 +226,7 @@ namespace ValeriusUI
                     UnityEngine.Object.Destroy(temporary.gameObject);
             }
             NativeMarkerGraphic face = BuildSliderHandle(root.transform, rect, slider);
+            control.Thumb = face;
             slider.targetGraphic = hit;
             control.SetRange(amount, minimum, maximum, limit, complete);
 

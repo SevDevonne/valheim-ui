@@ -37,17 +37,17 @@ All factories belong to `UI`. Rectangles use top-left-relative coordinates. Reta
 
 <table>
   <tr>
-    <td align="center" valign="middle"><img src="https://github.com/user-attachments/assets/12816e44-8798-4326-9dac-684192018527" alt="Primary" width="224"><br><sub>Primary</sub></td>
-    <td align="center" valign="middle"><img src="https://github.com/user-attachments/assets/cfab7280-d2d0-44e4-b057-0f014244816f" alt="Pulsing primary" width="224"><br><sub>Pulsing primary</sub></td>
+    <td align="center" valign="middle"><img src="docs/gallery/controls_button_primary.png" alt="Primary" width="224"><br><sub>Primary</sub></td>
+    <td align="center" valign="middle"><img src="docs/gallery/controls_button_primary_pulse.png" alt="Pulsing primary" width="224"><br><sub>Pulsing primary</sub></td>
   </tr>
 </table>
 <table>
   <tr>
-    <td align="center" valign="middle"><img src="https://github.com/user-attachments/assets/0d26ce9a-aaf5-4c6a-84da-a28144b3ca68" alt="Increment" width="56"><br><sub>Increment</sub></td>
-    <td align="center" valign="middle"><img src="https://github.com/user-attachments/assets/c5b2e1fb-e317-43aa-a2ce-80ef491c142d" alt="Decrement" width="56"><br><sub>Decrement</sub></td>
-    <td align="center" valign="middle"><img src="https://github.com/user-attachments/assets/22ff7cdd-160a-4145-9859-bbc0b58726bb" alt="Increment disabled" width="56"><br><sub>Increment disabled</sub></td>
-    <td align="center" valign="middle"><img src="https://github.com/user-attachments/assets/94678f61-9835-49bb-877e-52ddfcff8606" alt="Decrement disabled" width="56"><br><sub>Decrement disabled</sub></td>
-    <td align="center" valign="middle"><img src="https://github.com/user-attachments/assets/8dd66911-46b6-478a-aa49-027e01eb2600" alt="Reset / refresh" width="72"><br><sub>Reset / refresh</sub></td>
+    <td align="center" valign="middle"><img src="docs/gallery/controls_button_increment.png" alt="Increment" width="56"><br><sub>Increment</sub></td>
+    <td align="center" valign="middle"><img src="docs/gallery/controls_button_decrement.png" alt="Decrement" width="56"><br><sub>Decrement</sub></td>
+    <td align="center" valign="middle"><img src="docs/gallery/controls_button_increment_disabled.png" alt="Increment disabled" width="56"><br><sub>Increment disabled</sub></td>
+    <td align="center" valign="middle"><img src="docs/gallery/controls_button_decrement_disabled.png" alt="Decrement disabled" width="56"><br><sub>Decrement disabled</sub></td>
+    <td align="center" valign="middle"><img src="docs/gallery/controls_button_reset.png" alt="Reset / refresh" width="72"><br><sub>Reset / refresh</sub></td>
   </tr>
 </table>
 
@@ -83,9 +83,9 @@ Increment/decrement repeat by default; disabling a primary button stops its puls
 
 <table>
   <tr>
-    <td align="center" valign="middle"><img src="https://github.com/user-attachments/assets/b8130398-40fb-4320-ac13-36da8fc167f8" alt="Default" width="46"><br><sub>Default</sub></td>
-    <td align="center" valign="middle"><img src="https://github.com/user-attachments/assets/b94ab2f2-160f-426c-b689-5dc4bfd298de" alt="Hover" width="46"><br><sub>Hover</sub></td>
-    <td align="center" valign="middle"><img src="https://github.com/user-attachments/assets/848d6ac6-1d30-4d9e-b990-20e792bec979" alt="Disabled" width="46"><br><sub>Disabled</sub></td>
+    <td align="center" valign="middle"><img src="docs/gallery/controls_infobutton_default.png" alt="Default" width="46"><br><sub>Default</sub></td>
+    <td align="center" valign="middle"><img src="docs/gallery/controls_infobutton_hover.png" alt="Hover" width="46"><br><sub>Hover</sub></td>
+    <td align="center" valign="middle"><img src="docs/gallery/controls_infobutton_disabled.png" alt="Disabled" width="46"><br><sub>Disabled</sub></td>
   </tr>
 </table>
 
@@ -113,10 +113,10 @@ UI.SetTooltipText(button.gameObject, caption);
 
 <table>
   <tr>
-    <td align="center" valign="middle"><img src="https://github.com/user-attachments/assets/f249c6a9-0cdf-41e0-99d8-84b7629dfa12" alt="Default" width="170"><br><sub>Default</sub></td>
-    <td align="center" valign="middle"><img src="https://github.com/user-attachments/assets/9ca486a2-ebce-4f79-9ff0-4594ac7234bb" alt="With maximum" width="170"><br><sub>With maximum</sub></td>
-    <td align="center" valign="middle"><img src="https://github.com/user-attachments/assets/b5fae345-13e6-4f79-a6a9-a362fdb3473f" alt="Signed" width="170"><br><sub>Signed</sub></td>
-    <td align="center" valign="middle"><img src="https://github.com/user-attachments/assets/693bfaa6-9db6-4e18-a1e5-34f97d4b1d4a" alt="Disabled" width="170"><br><sub>Disabled</sub></td>
+    <td align="center" valign="middle"><img src="docs/gallery/controls_quantityselector_default.png" alt="Default" width="170"><br><sub>Default</sub></td>
+    <td align="center" valign="middle"><img src="docs/gallery/controls_quantityselector_withmaximum.png" alt="With maximum" width="170"><br><sub>With maximum</sub></td>
+    <td align="center" valign="middle"><img src="docs/gallery/controls_quantityselector_signed.png" alt="Signed" width="170"><br><sub>Signed</sub></td>
+    <td align="center" valign="middle"><img src="docs/gallery/controls_quantityselector_disabled.png" alt="Disabled" width="170"><br><sub>Disabled</sub></td>
   </tr>
 </table>
 
@@ -142,7 +142,14 @@ quantity.SetFont(font);
 int current = quantity.Value;
 ```
 
-For a linked slider and quantity selector, update both with `quantity.SetSliderRange(value, minimum, maximum, cap, complete)`. Preview suppresses callbacks.
+For a linked slider and quantity selector, update both with either overload:
+
+```csharp
+quantity.SetSliderRange(value, minimum, maximum, cap, complete);
+quantity.SetSliderRange(value, minimum, maximum, selectableMinimum, cap, complete);
+```
+
+The second overload keeps the slider's visual bounds independent of the editable quantity bounds. The quantity and slider value are clamped to the selectable range; equal selectable bounds disable interaction. Preview suppresses callbacks.
 
 </details>
 
@@ -150,10 +157,10 @@ For a linked slider and quantity selector, update both with `quantity.SetSliderR
 
 <table>
   <tr>
-    <td align="center" valign="middle"><img src="https://github.com/user-attachments/assets/76782b0f-7c81-4ddb-b415-90b5c1565941" alt="Inactive" width="170"><br><sub>Inactive</sub></td>
-    <td align="center" valign="middle"><img src="https://github.com/user-attachments/assets/7b8f1d11-199b-4eb9-a36e-2a6a7643038e" alt="Active" width="170"><br><sub>Active</sub></td>
-    <td align="center" valign="middle"><img src="https://github.com/user-attachments/assets/a1f31337-e234-4080-ad36-0c9ab903b4c1" alt="Inactive with icon" width="170"><br><sub>Inactive with icon</sub></td>
-    <td align="center" valign="middle"><img src="https://github.com/user-attachments/assets/291b38b4-0afc-418d-a084-dfe8990f6823" alt="Active with icon" width="170"><br><sub>Active with icon</sub></td>
+    <td align="center" valign="middle"><img src="docs/gallery/controls_checkmark_inactive.png" alt="Inactive" width="170"><br><sub>Inactive</sub></td>
+    <td align="center" valign="middle"><img src="docs/gallery/controls_checkmark_active.png" alt="Active" width="170"><br><sub>Active</sub></td>
+    <td align="center" valign="middle"><img src="docs/gallery/controls_checkmark_inactiveicon.png" alt="Inactive with icon" width="170"><br><sub>Inactive with icon</sub></td>
+    <td align="center" valign="middle"><img src="docs/gallery/controls_checkmark_activeicon.png" alt="Active with icon" width="170"><br><sub>Active with icon</sub></td>
   </tr>
 </table>
 
@@ -181,10 +188,10 @@ checkmark.SetFont(font);
 
 <table>
   <tr>
-    <td align="center" valign="middle"><img src="https://github.com/user-attachments/assets/f96119ad-ef2d-461d-b5f4-4aaa521e452b" alt="Plain" width="52"><br><sub>Plain</sub></td>
-    <td align="center" valign="middle"><img src="https://github.com/user-attachments/assets/5c35d520-013a-4d14-9581-d6845820cbee" alt="Outlined" width="52"><br><sub>Outlined</sub></td>
-    <td align="center" valign="middle"><img src="https://github.com/user-attachments/assets/da5fc961-2db6-4934-b91c-e4dd252c55ef" alt="Muted" width="52"><br><sub>Muted</sub></td>
-    <td align="center" valign="middle"><img src="https://github.com/user-attachments/assets/c48e84c8-f5ab-42af-860b-7282660bd93b" alt="Muted outlined" width="52"><br><sub>Muted outlined</sub></td>
+    <td align="center" valign="middle"><img src="docs/gallery/graphics_marker_plain.png" alt="Plain" width="52"><br><sub>Plain</sub></td>
+    <td align="center" valign="middle"><img src="docs/gallery/graphics_marker_outlined.png" alt="Outlined" width="52"><br><sub>Outlined</sub></td>
+    <td align="center" valign="middle"><img src="docs/gallery/graphics_marker_muted.png" alt="Muted" width="52"><br><sub>Muted</sub></td>
+    <td align="center" valign="middle"><img src="docs/gallery/graphics_marker_mutedoutlined.png" alt="Muted outlined" width="52"><br><sub>Muted outlined</sub></td>
   </tr>
 </table>
 
@@ -214,9 +221,9 @@ step.Set(current);
 
 <table>
   <tr>
-    <td align="center" valign="middle"><img src="https://github.com/user-attachments/assets/7fd311e1-f286-4c43-89f4-f2aee95a1f5a" alt="Default" width="212"><br><sub>Default</sub></td>
-    <td align="center" valign="middle"><img src="https://github.com/user-attachments/assets/4c470946-1e09-45a5-86a0-ea22cab1a6fd" alt="With caption" width="212"><br><sub>With caption</sub></td>
-    <td align="center" valign="middle"><img src="https://github.com/user-attachments/assets/c3c90710-4aad-4112-9a54-6f0598efe2f7" alt="Empty with caption" width="212"><br><sub>Empty with caption</sub></td>
+    <td align="center" valign="middle"><img src="docs/gallery/feedback_progressbar_default.png" alt="Default" width="212"><br><sub>Default</sub></td>
+    <td align="center" valign="middle"><img src="docs/gallery/feedback_progressbar_withcaption.png" alt="With caption" width="212"><br><sub>With caption</sub></td>
+    <td align="center" valign="middle"><img src="docs/gallery/feedback_progressbar_emptywithcaption.png" alt="Empty with caption" width="212"><br><sub>Empty with caption</sub></td>
   </tr>
 </table>
 
@@ -238,7 +245,11 @@ progress.Set(ratio);
 progress.Set(ratio, caption);
 progress.SetText(caption);
 progress.SetFont(font);
+progress.SetCompletion(ratio, complete, action, enabled);
+progress.SetCompletion(ratio, complete, action, enabled, showProgressWhenBlocked: true);
 ```
+
+`SetCompletion` switches from the progress bar to an action button when complete. The `enabled` argument controls the action's availability. With `showProgressWhenBlocked: true`, a completed but blocked action instead displays the full progress bar. The default overload preserves the original behaviour of showing the disabled action button.
 
 </details>
 
@@ -246,15 +257,15 @@ progress.SetFont(font);
 
 <table>
   <tr>
-    <td align="center" valign="middle"><img src="https://github.com/user-attachments/assets/a678529a-a0f1-433b-99a7-cb429a80d576" alt="Default" width="264"><br><sub>Default</sub></td>
-    <td align="center" valign="middle"><img src="https://github.com/user-attachments/assets/e7938395-d300-485b-b9cc-4ce771225b66" alt="Positive" width="264"><br><sub>Positive adjustment</sub></td>
+    <td align="center" valign="middle"><img src="docs/gallery/controls_slider_default.png" alt="Default" width="264"><br><sub>Default</sub></td>
+    <td align="center" valign="middle"><img src="docs/gallery/controls_signedslider_positive.png" alt="Positive" width="264"><br><sub>Positive adjustment</sub></td>
   </tr>
   <tr>
-    <td align="center" valign="middle"><img src="https://github.com/user-attachments/assets/c19971d7-4d07-4d7f-beca-f505469ccbd7" alt="Negative" width="264"><br><sub>Negative adjustment</sub></td>
-    <td align="center" valign="middle"><img src="https://github.com/user-attachments/assets/d8b882fb-8a51-4472-9842-79b244ef9b5c" alt="Limited" width="264"><br><sub>Limited available range</sub></td>
+    <td align="center" valign="middle"><img src="docs/gallery/controls_signedslider_negative.png" alt="Negative" width="264"><br><sub>Negative adjustment</sub></td>
+    <td align="center" valign="middle"><img src="docs/gallery/controls_signedslider_limited.png" alt="Limited" width="264"><br><sub>Limited available range</sub></td>
   </tr>
   <tr>
-    <td align="center" valign="middle" colspan="2"><img src="https://github.com/user-attachments/assets/964b7fff-9964-44c1-88db-04e22cb23ddc" alt="Value tooltip" width="264"><br><sub>Value while dragging</sub></td>
+    <td align="center" valign="middle" colspan="2"><img src="docs/gallery/controls_signedslider_valuetooltip.png" alt="Value tooltip" width="264"><br><sub>Value while dragging</sub></td>
   </tr>
 </table>
 
@@ -275,11 +286,15 @@ UI.SliderControl CreateSignedSlider(Transform parent, Action<int> onChanged, int
 ```csharp
 slider.Set(amount);
 slider.SetRange(amount, minimum, maximum, selectableMaximum, complete);
+slider.SetRange(amount, minimum, maximum, selectableMinimum, selectableMaximum, complete);
 slider.SetEnabled(enabled);
 int current = slider.Value;
+int lowerLimit = slider.SelectableMinimum;
 ```
 
-`SetRange` updates the bounds and available range without invoking callbacks. `selectableMaximum` limits travel; `tooltipParent` enables the drag tooltip; `artwork` overrides the track texture. Preview is read-only.
+`SetRange` updates the visual bounds and available range without invoking callbacks. The second overload allows independent lower and upper selectable bounds; values are clamped to those bounds while thumb positions are calculated from the visual range. `SelectableMinimum` exposes the lower selectable bound. The original overload uses the visual minimum as the selectable minimum.
+
+`SetEnabled(false)`, preview mode, and a locked selectable range disable interaction and display the muted marker as the thumb, without changing the value or track colours. Re-enabling an editable slider restores the active marker. `tooltipParent` enables the drag tooltip; `artwork` overrides the track texture. Preview is read-only.
 
 </details>
 
@@ -287,10 +302,10 @@ int current = slider.Value;
 
 <table>
   <tr>
-    <td align="center" valign="middle"><img src="https://github.com/user-attachments/assets/2997c376-3aa7-4956-90e3-182801f676d8" alt="Focused" width="170"><br><sub>Focused</sub></td>
-    <td align="center" valign="middle"><img src="https://github.com/user-attachments/assets/b8741ac0-e802-4022-9182-f69abfc5a936" alt="Placeholder" width="170"><br><sub>Placeholder</sub></td>
-    <td align="center" valign="middle"><img src="https://github.com/user-attachments/assets/1579ed06-62f3-4a72-9a05-5326d2d7d3b9" alt="Disabled" width="170"><br><sub>Disabled</sub></td>
-    <td align="center" valign="middle"><img src="https://github.com/user-attachments/assets/409a15cb-967f-4688-881e-4ae379f9d5aa" alt="Centered" width="170"><br><sub>Centered</sub></td>
+    <td align="center" valign="middle"><img src="docs/gallery/controls_inputfield_focused.png" alt="Focused" width="170"><br><sub>Focused</sub></td>
+    <td align="center" valign="middle"><img src="docs/gallery/controls_inputfield_placeholder.png" alt="Placeholder" width="170"><br><sub>Placeholder</sub></td>
+    <td align="center" valign="middle"><img src="docs/gallery/controls_inputfield_disabled.png" alt="Disabled" width="170"><br><sub>Disabled</sub></td>
+    <td align="center" valign="middle"><img src="docs/gallery/controls_inputfield_customtextbounds.png" alt="Centered" width="170"><br><sub>Centered</sub></td>
   </tr>
 </table>
 
@@ -323,8 +338,8 @@ string current = field.text;
 
 <table>
   <tr>
-    <td align="center" valign="middle"><img src="https://github.com/user-attachments/assets/09320ddd-67fa-4954-9f8e-e370570ab555" alt="Tab group" width="280"><br><sub>Default</sub></td>
-    <td align="center" valign="middle"><img src="https://github.com/user-attachments/assets/fb97b77f-489f-419e-a0a7-cd8587ab4845" alt="Underlined selection" width="280"><br><sub>Underlined selection</sub></td>
+    <td align="center" valign="middle"><img src="docs/gallery/navigation_tabgroup_default.png" alt="Tab group" width="280"><br><sub>Default</sub></td>
+    <td align="center" valign="middle"><img src="docs/gallery/navigation_tabgroup_underline.png" alt="Underlined selection" width="280"><br><sub>Underlined selection</sub></td>
   </tr>
 </table>
 
@@ -358,8 +373,8 @@ Use `tabs.Add(...)` to add a tab. Tab rectangles are group-relative.
 
 <table>
   <tr>
-    <td align="center" valign="middle"><img src="https://github.com/user-attachments/assets/368e07e6-4e52-4b35-b020-a0571bcbc47c" alt="Vertical" width="260"><br><sub>Vertical</sub></td>
-    <td align="center" valign="middle"><img src="https://github.com/user-attachments/assets/ce1a1cdf-8cb3-4561-aa2a-75d4cd4bcbc0" alt="Horizontal" width="260"><br><sub>Horizontal</sub></td>
+    <td align="center" valign="middle"><img src="docs/gallery/layout_scrollview_default.png" alt="Vertical" width="260"><br><sub>Vertical</sub></td>
+    <td align="center" valign="middle"><img src="docs/gallery/layout_scrollview_horizontal.png" alt="Horizontal" width="260"><br><sub>Horizontal</sub></td>
   </tr>
 </table>
 
@@ -396,7 +411,7 @@ Use `scroll.content` as the content parent. Resize along the relevant orientatio
 
 <table>
   <tr>
-    <td align="center" valign="middle"><img src="https://github.com/user-attachments/assets/5e717ea5-7d88-4c41-878a-f3f0ce192118" alt="Outlined" width="210"><br><sub>Outlined</sub></td>
+    <td align="center" valign="middle"><img src="docs/gallery/layout_panel_outlined.png" alt="Outlined" width="210"><br><sub>Outlined</sub></td>
   </tr>
 </table>
 
@@ -425,10 +440,10 @@ Children do not reflow automatically.
 
 <table>
   <tr>
-    <td align="center" valign="middle"><img src="https://github.com/user-attachments/assets/287e8142-4842-4276-920a-b9ade905a025" alt="Unselected" width="170"><br><sub>Unselected</sub></td>
-    <td align="center" valign="middle"><img src="https://github.com/user-attachments/assets/96cf6c09-c156-4621-a094-214c7e7dffba" alt="Ascending" width="170"><br><sub>Ascending</sub></td>
-    <td align="center" valign="middle"><img src="https://github.com/user-attachments/assets/9bb4b21d-b5be-494d-a719-e8b81ef3ae1f" alt="Descending" width="170"><br><sub>Descending</sub></td>
-    <td align="center" valign="middle"><img src="https://github.com/user-attachments/assets/afd373a2-9421-4ecf-b887-37a48d88a51b" alt="Disabled" width="170"><br><sub>Disabled</sub></td>
+    <td align="center" valign="middle"><img src="docs/gallery/layout_header_unselected.png" alt="Unselected" width="170"><br><sub>Unselected</sub></td>
+    <td align="center" valign="middle"><img src="docs/gallery/layout_header_ascending.png" alt="Ascending" width="170"><br><sub>Ascending</sub></td>
+    <td align="center" valign="middle"><img src="docs/gallery/layout_header_descending.png" alt="Descending" width="170"><br><sub>Descending</sub></td>
+    <td align="center" valign="middle"><img src="docs/gallery/layout_header_disabled.png" alt="Disabled" width="170"><br><sub>Disabled</sub></td>
   </tr>
 </table>
 
@@ -459,12 +474,12 @@ header.SetFont(font);
 
 <table>
   <tr>
-    <td align="center" valign="middle"><img src="https://github.com/user-attachments/assets/cd76189e-baf7-4205-bf12-5b2e79ba8715" alt="Item" width="384"><br><sub>Item</sub></td>
-    <td align="center" valign="middle"><img src="https://github.com/user-attachments/assets/eb6bbcc8-70df-4a90-b1a7-16df01c3ac1d" alt="Strikethrough" width="384"><br><sub>Strikethrough</sub></td>
+    <td align="center" valign="middle"><img src="docs/gallery/layout_row_item.png" alt="Item" width="384"><br><sub>Item</sub></td>
+    <td align="center" valign="middle"><img src="docs/gallery/layout_row_struckitem.png" alt="Strikethrough" width="384"><br><sub>Strikethrough</sub></td>
   </tr>
   <tr>
-    <td align="center" valign="middle"><img src="https://github.com/user-attachments/assets/3a92096e-2a70-4969-afce-7327af87a584" alt="Value" width="384"><br><sub>Value</sub></td>
-    <td align="center" valign="middle"><img src="https://github.com/user-attachments/assets/21c30896-20ce-4755-b6f5-9cfa869363ad" alt="Comparison" width="384"><br><sub>Comparison</sub></td>
+    <td align="center" valign="middle"><img src="docs/gallery/layout_row_value.png" alt="Value" width="384"><br><sub>Value</sub></td>
+    <td align="center" valign="middle"><img src="docs/gallery/layout_row_comparison.png" alt="Comparison" width="384"><br><sub>Comparison</sub></td>
   </tr>
 </table>
 
@@ -502,16 +517,16 @@ Use the handle factories for retained updates. Item rows need a nonempty initial
 
 <table>
   <tr>
-    <td align="center" valign="middle"><img src="https://github.com/user-attachments/assets/ed7d71d6-2415-49b6-ad45-976b9753a1a0" alt="Compact" width="170"><br><sub>Compact</sub></td>
-    <td align="center" valign="middle"><img src="https://github.com/user-attachments/assets/2ea9b924-1987-418d-a950-e9ab68e52c68" alt="Compact icon" width="170"><br><sub>Compact icon</sub></td>
-    <td align="center" valign="middle"><img src="https://github.com/user-attachments/assets/a6aaad84-1aba-4795-bc3b-bfb1640fafab" alt="Signed compact" width="170"><br><sub>Signed compact</sub></td>
-    <td align="center" valign="middle"><img src="https://github.com/user-attachments/assets/ec4493ee-724c-46f3-8ec8-b4d6d7b063e9" alt="Signed compact icon" width="170"><br><sub>Signed compact icon</sub></td>
+    <td align="center" valign="middle"><img src="docs/gallery/typography_amount_compact.png" alt="Compact" width="170"><br><sub>Compact</sub></td>
+    <td align="center" valign="middle"><img src="docs/gallery/typography_amount_compacticon.png" alt="Compact icon" width="170"><br><sub>Compact icon</sub></td>
+    <td align="center" valign="middle"><img src="docs/gallery/typography_amount_compactsigned.png" alt="Signed compact" width="170"><br><sub>Signed compact</sub></td>
+    <td align="center" valign="middle"><img src="docs/gallery/typography_amount_compacticonsigned.png" alt="Signed compact icon" width="170"><br><sub>Signed compact icon</sub></td>
   </tr>
   <tr>
-    <td align="center" valign="middle"><img src="https://github.com/user-attachments/assets/4d03808d-9a88-4c79-a5a5-3c6597f50a8f" alt="Centered icon" width="170"><br><sub>Centered icon</sub></td>
-    <td align="center" valign="middle"><img src="https://github.com/user-attachments/assets/a3d2cb32-9323-4a67-aae5-b5625dbf3459" alt="Centered prefix" width="170"><br><sub>Centered prefix</sub></td>
-    <td align="center" valign="middle"><img src="https://github.com/user-attachments/assets/e1b99cd3-1ff0-4546-8553-94ae061488b5" alt="Dimmed centered icon" width="170"><br><sub>Dimmed centered icon</sub></td>
-    <td align="center" valign="middle"><img src="https://github.com/user-attachments/assets/99816d95-0bae-40e2-9755-087d0ba6287b" alt="Dimmed centered prefix" width="170"><br><sub>Dimmed centered prefix</sub></td>
+    <td align="center" valign="middle"><img src="docs/gallery/typography_amount_centeredicon.png" alt="Centered icon" width="170"><br><sub>Centered icon</sub></td>
+    <td align="center" valign="middle"><img src="docs/gallery/typography_amount_centeredprefix.png" alt="Centered prefix" width="170"><br><sub>Centered prefix</sub></td>
+    <td align="center" valign="middle"><img src="docs/gallery/typography_amount_centeredicondimmed.png" alt="Dimmed centered icon" width="170"><br><sub>Dimmed centered icon</sub></td>
+    <td align="center" valign="middle"><img src="docs/gallery/typography_amount_centeredprefixdimmed.png" alt="Dimmed centered prefix" width="170"><br><sub>Dimmed centered prefix</sub></td>
   </tr>
 </table>
 
@@ -543,7 +558,7 @@ amount.SetFont(font);
 
 <table>
   <tr>
-    <td align="center" valign="middle"><img src="https://github.com/user-attachments/assets/b7beb904-9191-46c2-a08b-bc6b497b39c4" alt="Item icon" width="72"><br><sub>Item icon (prefab)</sub></td>
+    <td align="center" valign="middle"><img src="docs/gallery/graphics_image_itemicon.png" alt="Item icon" width="72"><br><sub>Item icon (prefab)</sub></td>
   </tr>
 </table>
 
@@ -572,7 +587,7 @@ UI.SetRect(image.gameObject, rect);
 
 <table>
   <tr>
-    <td align="center" valign="middle"><img src="https://github.com/user-attachments/assets/18f4dd44-0b5c-4b18-b92e-8101768be1ac" alt="Strikethrough" width="240"><br><sub>Strikethrough</sub></td>
+    <td align="center" valign="middle"><img src="docs/gallery/typography_text_strikethrough.png" alt="Strikethrough" width="240"><br><sub>Strikethrough</sub></td>
   </tr>
 </table>
 
@@ -605,7 +620,7 @@ A null font resets the font.
 
 <table>
   <tr>
-    <td align="center" valign="middle"><img src="https://github.com/user-attachments/assets/2c2ff6c8-2d6f-4f66-8a85-b280d6c84a08" alt="Rounded fixed" width="172"><br><sub>Rounded</sub></td>
+    <td align="center" valign="middle"><img src="docs/gallery/overlays_tooltip_rounded_fixed.png" alt="Rounded fixed" width="172"><br><sub>Rounded</sub></td>
   </tr>
 </table>
 
@@ -634,7 +649,7 @@ UI.SetTooltipText(target, caption);
 
 <table>
   <tr>
-    <td align="center" valign="middle"><img src="https://github.com/user-attachments/assets/ffa5c670-f9ca-42a5-bad8-60f63f0cc856" alt="Notification" width="300"><br><sub>Notification</sub></td>
+    <td align="center" valign="middle"><img src="docs/gallery/overlays_notification_default.png" alt="Notification" width="300"><br><sub>Notification</sub></td>
   </tr>
 </table>
 
@@ -664,12 +679,12 @@ notice.SetDetailFont(font);
 
 <table>
   <tr>
-    <td align="center" valign="middle"><img src="https://github.com/user-attachments/assets/ce9d2e58-4abe-4fc8-91c5-00b92312b269" alt="Default" width="280"><br><sub>Default</sub></td>
-    <td align="center" valign="middle"><img src="https://github.com/user-attachments/assets/7d2989f6-2fed-44ff-8ba2-057383259ed3" alt="Single action" width="280"><br><sub>Single action</sub></td>
+    <td align="center" valign="middle"><img src="docs/gallery/overlays_dialog_default.png" alt="Default" width="280"><br><sub>Default</sub></td>
+    <td align="center" valign="middle"><img src="docs/gallery/overlays_dialog_singleaction.png" alt="Single action" width="280"><br><sub>Single action</sub></td>
   </tr>
   <tr>
-    <td align="center" valign="middle"><img src="https://github.com/user-attachments/assets/fa794dea-6aa5-4f99-8f69-245daa558053" alt="Dual action" width="280"><br><sub>Dual action</sub></td>
-    <td align="center" valign="middle"><img src="https://github.com/user-attachments/assets/381631ad-4fa5-4c8a-910c-835f5591f778" alt="Left-aligned" width="280"><br><sub>Left-aligned</sub></td>
+    <td align="center" valign="middle"><img src="docs/gallery/overlays_dialog_dualaction.png" alt="Dual action" width="280"><br><sub>Dual action</sub></td>
+    <td align="center" valign="middle"><img src="docs/gallery/overlays_dialog_leftaligned.png" alt="Left-aligned" width="280"><br><sub>Left-aligned</sub></td>
   </tr>
 </table>
 
